@@ -75,8 +75,8 @@ Durante o desenvolvimento, foram explorados conceitos importantes do desenvolvim
 
 ## 🚧 Próximos passos
 
-- [ ] Corrigir a escala da barra de progresso para manter a sincronização com o tempo da música.
-- [ ] Implementar a reprodução automática da próxima faixa ao término da música.
+- [x] Corrigir a escala da barra de progresso.
+- [x] Implementar a movimentação da bolinha de progresso.
 - [ ] Permitir navegar pela música clicando diretamente na barra de progresso.
 - [ ] Melhorar a responsividade para diferentes tamanhos de tela.
 - [ ] Implementar responsividade para diferentes tamanhos de tela e dispositivos.

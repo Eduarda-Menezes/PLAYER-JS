@@ -12,6 +12,7 @@ let duracaoMusica = document.querySelector('.fim');
 let imagem = document.querySelector('img');
 let nomeMusica = document.querySelector('.descricao h2');
 let nomeArtista = document.querySelector('.descricao i');
+const ponto = document.querySelector('.ponto');
 
 // Eventos
 document.querySelector('.botao-play').addEventListener('click', tocarMusica);
@@ -61,7 +62,14 @@ function pausarMusica() {
 function atualizarBarra() {
     let barra = document.querySelector('progress');
 
-    barra.value = (musica.currentTime / musica.duration) * 100;
+    if (!musica.duration) return;
+
+    let progresso = (musica.currentTime / musica.duration) * 100;
+
+    barra.value = progresso;
+
+    // Atualiza a posição da bolinha
+    ponto.style.left = `${progresso}%`;
 
     let tempoDecorrido = document.querySelector('.inicio');
 
@@ -90,6 +98,10 @@ function renderizarMusicas(index) {
 
     document.querySelector('.inicio').textContent = '0:00';
     duracaoMusica.textContent = '0:00';
+
+    // Reinicia a barra e a bolinha
+    document.querySelector('progress').value = 0;
+    ponto.style.left = '0%';
 
     musica.play();
 
